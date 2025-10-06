@@ -87,4 +87,5 @@ async function stopRecording() {
 
   // Update current state in URL
   window.location.hash = '';
+
 }

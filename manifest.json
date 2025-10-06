@@ -1,15 +1,21 @@
-
 {
-  "name": "Tab Capture - Recorder",
+  "name": "Fluke",
   "description": "Records the current tab in an offscreen document.",
-  "version": "1",
+  "version": "0.2",
   "manifest_version": 3,
   "minimum_chrome_version": "116",
   "action": {
-    "default_icon": "icons/not-recording.png"
+    "default_popup": "popup.html"
   },
+  "content_scripts": [
+    {
+      "matches": ["https://*.zoom.us/wc/*/join*", "https://*.zoom.us/wc/*/start*", "https://meet.google.com/*"],
+      "js": ["content-script.js"],
+      "run_at": "document_idle"
+    }
+  ],
   "background": {
     "service_worker": "service-worker.js"
   },
-  "permissions": ["tabCapture", "offscreen"]
+  "permissions": ["tabCapture", "offscreen", "scripting"]
 }
